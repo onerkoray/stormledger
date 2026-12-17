@@ -30,7 +30,7 @@ class Site(unittest.TestCase):
     def test_family_layer_and_credit(self):
         sheets = re.findall(r'<link rel="stylesheet" href="([^"]+)"', PAGE)
         self.assertEqual(sheets[-1], "assets/family.css")
-        self.assertIn('Built by <a href="https://korayoner.dev/">Koray Öner</a>', PAGE)
+        self.assertIn('Built by <a href="https://korayoner.dev/hakkimda/">Koray Öner</a>', PAGE)
         self.assertIn('<span class="author">by Koray Öner</span>', PAGE)
         for font in ("inter-latin-wght-normal", "jetbrains-mono-latin-wght-normal"):
             self.assertTrue((ROOT / f"public/assets/fonts/{font}.woff2").is_file())
