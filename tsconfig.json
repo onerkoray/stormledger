@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "none",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noEmitOnError": true,
+    "outFile": "public/assets/app.js"
+  },
+  "files": ["src/app.ts", "src/wind.ts", "src/trends.ts", "src/revisions.ts","src/identity.ts","src/atlas.ts","src/validation.ts","src/agencies.ts","src/reunion.ts","src/regimes.ts","src/breaks.ts","src/reliability.ts"]
+}

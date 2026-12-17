@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite this software, the applicable agency data sources and the archive paper listed in docs/RIGHTS.md."
+repository-code: "https://github.com/onerkoray/stormledger"
+url: "https://stormledger.korayoner.dev/"
+title: "StormLedger. Matched tropical cyclone wind, pressure and centre comparisons"
+type: software
+authors:
+  - family-names: "Öner"
+    given-names: "Koray"
+    orcid: "https://orcid.org/0009-0005-8730-3577"
+version: "0.12.1"
+date-released: "2026-12-16"
+license: MIT
+keywords:
+  - tropical cyclones
+  - IBTrACS
+  - central pressure
+  - measurement disagreement
+  - reproducible research
+  - rank correlation
+  - trend sensitivity
+  - archive revisions
+  - record linkage
+  - historical data reliability

@@ -1,0 +1,307 @@
+{
+  "accessed": "2026-12-16",
+  "redistribute_source": false,
+  "inputs": [
+    {
+      "feed": "HKO",
+      "file": "hko1985.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO1985BST.csv",
+      "sha256": "1bb6d4eeeae42b7d719e44aa01a1cc50b9c6c71fee2e24875f690b4fa3f03ed9",
+      "bytes": 34257
+    },
+    {
+      "feed": "HKO",
+      "file": "hko1986.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO1986BST.csv",
+      "sha256": "09394b8c8b5739d249a985c127c9660d6201b0cc39faf516b059dd0cfe70537e",
+      "bytes": 43707
+    },
+    {
+      "feed": "HKO",
+      "file": "hko1987.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO1987BST.csv",
+      "sha256": "6c2c0f0ed9dea1a6f97706e2358bf637ad4c5f9c6f8f97cf19b1968d7d38294a",
+      "bytes": 37938
+    },
+    {
+      "feed": "HKO",
+      "file": "hko1988.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO1988BST.csv",
+      "sha256": "7869855dfd64968695232e8e4b2fb87219adfe52dbea5c5303c41ff784820e97",
+      "bytes": 27048
+    },
+    {
+      "feed": "HKO",
+      "file": "hko1989.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO1989BST.csv",
+      "sha256": "04f7d383f814223ff00c120648650204ab1fcc746ece8aa49bf15b79b9f3e607",
+      "bytes": 36872
+    },
+    {
+      "feed": "HKO",
+      "file": "hko1990.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO1990BST.csv",
+      "sha256": "bf3793a512843168673a3ebdcb981807c00a52d4cdf6d8e02d36a7e62e36ef98",
+      "bytes": 39915
+    },
+    {
+      "feed": "HKO",
+      "file": "hko1991.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO1991BST.csv",
+      "sha256": "047b99c4ab84081cda314127d88ab796bce8e40bd241b1d3de4d8dca6df1d295",
+      "bytes": 43135
+    },
+    {
+      "feed": "HKO",
+      "file": "hko1992.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO1992BST.csv",
+      "sha256": "d6c5fc9b28e9e21eac70c5ec835de83d87bac0110dadd2db4e8efbb68ee234c1",
+      "bytes": 42602
+    },
+    {
+      "feed": "HKO",
+      "file": "hko1993.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO1993BST.csv",
+      "sha256": "70e4acae9d4364ff9a1b42d8d0687266adc3ee2196039a3a9eb99f685e7d1ab5",
+      "bytes": 36206
+    },
+    {
+      "feed": "HKO",
+      "file": "hko1994.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO1994BST.csv",
+      "sha256": "b74ccee71c03c641df6f907a4a5095a59e515e0ad9b25ce1e2d048b50449ce51",
+      "bytes": 57402
+    },
+    {
+      "feed": "HKO",
+      "file": "hko1995.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO1995BST.csv",
+      "sha256": "f4059fe6ad3232106e3f0ab01074ae47e852018f055c9ab75333c57ef2d03e98",
+      "bytes": 29379
+    },
+    {
+      "feed": "HKO",
+      "file": "hko1996.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO1996BST.csv",
+      "sha256": "2bdd8305f042ebf762a91a9e00eaf021955daf79d5a87362a94d85562a66f9ff",
+      "bytes": 37670
+    },
+    {
+      "feed": "HKO",
+      "file": "hko1997.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO1997BST.csv",
+      "sha256": "5af7e29d25458851f8d36d27d084b10a32925e4d67e20b067cd18c3b27180abc",
+      "bytes": 42613
+    },
+    {
+      "feed": "HKO",
+      "file": "hko1998.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO1998BST.csv",
+      "sha256": "37097313553722beb6d0c6ee615bc7957be4ac23b7b1c74bea77201a1ae26a6f",
+      "bytes": 18453
+    },
+    {
+      "feed": "HKO",
+      "file": "hko1999.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO1999BST.csv",
+      "sha256": "0e30612cc90e376f4b95b978216ddac3e23b4221be63c3e900d847c83109674c",
+      "bytes": 20254
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2000.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2000BST.csv",
+      "sha256": "6ec807bd15d7998952533d56ff4a65f6a7b0ac989092cda2602c08d7b43778b6",
+      "bytes": 33786
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2001.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2001BST.csv",
+      "sha256": "212ca38dface09db1c6206f3ce952227ba66808a1a417058a32ac3f2d4b17060",
+      "bytes": 33385
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2002.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2002BST.csv",
+      "sha256": "614e81c187551c7e7703c517439815b388f6fb84893a6d63d31540228ad0268f",
+      "bytes": 35449
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2003.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2003BST.csv",
+      "sha256": "6164e8af26c0b42d93bcff645770c0a5da6cb338e95af85a2c04f5ee858c961b",
+      "bytes": 31585
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2004.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2004BST.csv",
+      "sha256": "623c093e185b967beae5064e8934119bd4581d3fcbecaa7e00b464a6d0b2946a",
+      "bytes": 42136
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2005.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2005BST.csv",
+      "sha256": "d2b51eb6795f9b77b19a9a75a2e48b9e9618249c6913572e3593c323a0cd15ed",
+      "bytes": 30770
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2006.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2006BST.csv",
+      "sha256": "815903951c1e3b075b52042616bf3748fb18daa60073b64a56b0faf3df1bb599",
+      "bytes": 33681
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2007.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2007BST.csv",
+      "sha256": "a31871d3a46ff366284f21022586bd927a83f9bde6b200b0b74a5ce61b9a73ae",
+      "bytes": 27412
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2008.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2008BST.csv",
+      "sha256": "80e6d9f8b6b98ca7b13cd192b23fb0480fa25281f3af269e608fdee5244e2369",
+      "bytes": 24512
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2009.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2009BST.csv",
+      "sha256": "6760e3d556c7dac30ea904b6faec359ace0b25a198a2b5640d8b813aeda19773",
+      "bytes": 35838
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2010.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2010BST.csv",
+      "sha256": "77dd421c2c0589a093fc19e2b189493c02217397d25556482e95a6fcce12fe63",
+      "bytes": 17367
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2011.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2011BST.csv",
+      "sha256": "b9fbea30c19d67773b533bbcdb10dc04e5bc4332ef6b2efe455f1920e66c6822",
+      "bytes": 29461
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2012.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2012BST.csv",
+      "sha256": "1314777397a5528c9ba69cccf56409b70a038d68b742678189a069c0957d8f8e",
+      "bytes": 37202
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2013.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2013BST.csv",
+      "sha256": "164d4eae98415da0cbb6b9e5664c45a96b35057fd5df307b1d045aa5064cfd29",
+      "bytes": 32488
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2014.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2014BST.csv",
+      "sha256": "a4048d70910271af58dc36a410ef54fa83555a37a6922820d8b4105a0be71a29",
+      "bytes": 29828
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2015.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2015BST.csv",
+      "sha256": "fe7bbd34c38ee44eb46769b08ce4a18e0d0164717f9ffb68e5fa2d3257e6a41e",
+      "bytes": 44181
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2016.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2016BST.csv",
+      "sha256": "674943dbcf077477d3d04161e8aa5ec4ad577ee4deb12bde2495bdef9e9cdbca",
+      "bytes": 29464
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2017.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2017BST.csv",
+      "sha256": "53d2b5a78898cef3dc56f26eb7476134cddec82c1761f2402c9f5534d7b01c19",
+      "bytes": 30332
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2018.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2018BST.csv",
+      "sha256": "e30db76b0a71d42a3a18cb06fbbc0e53bb704b0adb9d97e1b808270b8e62898b",
+      "bytes": 41735
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2019.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2019BST.csv",
+      "sha256": "254bf591c44ad9be8f31fd8259f406dca750cb76de19309f4ab25a40dc510571",
+      "bytes": 32799
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2020.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2020BST.csv",
+      "sha256": "b9ca6729cf97be959a58783f5c2ac5a2c1a29c056a0852d6168efb8ea31693bc",
+      "bytes": 23117
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2021.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2021BST.csv",
+      "sha256": "5127c40cb56c08ba8d6ed80b303acda44fb628e46c2d947ef585fb954a21ab42",
+      "bytes": 32879
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2022.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2022BST.csv",
+      "sha256": "cae805da929cb5e7e39181b9e17124cc6223f02bcc6e89908fdf6abd46e5b106",
+      "bytes": 25610
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2023.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2023BST.csv",
+      "sha256": "4da54c1a0ac09b668656b29715d1be891a2e71fe7faa5834e2cb2564f1d3b33e",
+      "bytes": 27048
+    },
+    {
+      "feed": "HKO",
+      "file": "hko2024.csv",
+      "url": "https://data.weather.gov.hk/weatherAPI/hko_data/tc/HKO2024BST.csv",
+      "sha256": "a9c254d69117d084702e66ff5d5d556c2bf96e703f7cd7810e209cf95289db1c",
+      "bytes": 34967
+    },
+    {
+      "feed": "REU",
+      "file": "reu.csv",
+      "url": "https://static.data.gouv.fr/resources/historique-des-cyclones-tropicaux-du-sud-ouest-de-locean-indien/20260831-121035/cyclones-sud-ouest-ocean-indien-1987-2026.csv",
+      "sha256": "a39d4af7b909e13e6e5827c498a4995c7f1de83ba53e47256ac7ad2507024af7",
+      "bytes": 2002583
+    },
+    {
+      "feed": "ATL",
+      "file": "nhc.txt",
+      "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2024-040425.txt",
+      "sha256": "d595ada8aaa64e402c26eeb80efb344b52ef420b1627d8c0ee6ee65f0729923b",
+      "bytes": 7034638
+    },
+    {
+      "feed": "PAC",
+      "file": "ep.txt",
+      "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-nepac-1949-2024-031725.txt",
+      "sha256": "326903ea0c8b74ddc1e56a3f4e1dbf9cb89a1c08bd012bfcca66fe3832c47e82",
+      "bytes": 4021110
+    }
+  ]
+}

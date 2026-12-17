@@ -1,0 +1,12 @@
+series,first_report,first_positive,prior_reports,prior_positive,check_type,check_n,native_positive,archive_only,native_only
+hko,1980,1980,19358,2456,native,16526,1965,,
+cma,1980,1980,20304,2433,,,,,
+imd,1982,1982,3718,1,,,,,
+tokyo,1980,,407,,,,,,
+reu,1981,,458,,,,,,
+bom,1980,1984,11704,1268,,,,,
+nadi,1994,2004,15,0,,,,,
+atl34,1980,2001,5228,670,paired,5228,0,670,0
+pac34,1980,2001,7684,551,paired,7684,0,551,0
+atlrmw,1980,1983,10460,5589,paired,10460,96,5493,0
+pacrmw,1980,2001,12899,5616,paired,12899,0,5616,0

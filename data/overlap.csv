@@ -1,0 +1,9 @@
+mode,measure,storms,matched_times,estimate_hpa,boot_low,boot_high
+all,Tokyo_CMA,1134,26653,3.6036,3.4745,3.7244
+all,Tokyo_HKO,1134,26653,3.8922,3.7584,4.0266
+all,CMA_HKO,1134,26653,3.524,3.4048,3.6555
+all,Tokyo_HKO_minus_Tokyo_CMA,1134,26653,0.2887,0.1629,0.4146
+strict,Tokyo_CMA,1131,25150,3.6375,3.5095,3.7702
+strict,Tokyo_HKO,1131,25150,3.9045,3.767,4.0518
+strict,CMA_HKO,1131,25150,3.5504,3.4307,3.6836
+strict,Tokyo_HKO_minus_Tokyo_CMA,1131,25150,0.267,0.1381,0.4026

@@ -1,0 +1,12 @@
+{
+  "name": "stormledger",
+  "version": "0.12.1",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p .",
+    "check": "tsc -p . --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

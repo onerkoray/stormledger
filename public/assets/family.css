@@ -1,0 +1,32 @@
+/* korayoner.dev family layer. Loaded after site.css: the shared fonts, palette, top bar and
+   footer of the other korayoner.dev projects. Indigo carries links and the first series,
+   amber the second. The theme follows the system until the reader chooses one. */
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url(fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{--bg:#fff;--ink:#111318;--sub:#5e6470;--blue:#2b47b5;--accent:#5a70d0;--soft:#dde3f7;--line:#e2e4e9;--pale:#f7f8fa;--gold:#9a5c00;--sand:#f6ecdc;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root.dark{--bg:#0b0d10;--ink:#e6e8eb;--sub:#8b919a;--blue:#7d93f0;--accent:#7d93f0;--soft:#242d50;--line:#262a32;--pale:#14171d;--gold:#c88626;--sand:#2e2413}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+h1{letter-spacing:-.04em}
+header .inner{max-width:none}
+@media(min-width:861px){header .inner{height:56px;padding:0 20px;gap:18px}header nav{gap:18px}}
+@media(max-width:860px){header .inner{padding:10px 14px 0}header nav a{font-size:12.5px}}
+header .brand{font-size:15px;font-weight:650;letter-spacing:-.02em}
+header .brand img{width:24px;height:24px}
+header .author{margin-left:-8px;font-size:12.5px;color:var(--sub)}
+header nav a{font-size:13px;font-weight:500;color:var(--sub);border-bottom:0}
+header nav a:hover{color:var(--ink);text-decoration:none}
+header nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--blue)}
+header .oss{font-size:13px;font-weight:500;color:var(--sub)}
+header .oss:hover{color:var(--ink);text-decoration:none}
+footer .inner{max-width:none;height:auto;min-height:56px;padding:14px 20px 22px;flex-wrap:wrap;gap:8px 18px;font-size:12.5px}
+footer a{color:var(--sub)}
+footer a:hover{color:var(--ink)}
+footer .by a{color:var(--ink)}
+footer a:first-of-type{margin-left:0}
+/* Links inside running text carry an underline, not colour alone (WCAG 1.4.1). */
+p a,li a,td a,dd a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+p a:hover,li a:hover,td a:hover,dd a:hover{text-decoration-color:currentColor}
+@media(min-width:1100px){header .author{display:inline}}

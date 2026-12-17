@@ -1,0 +1,1743 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <title>StormLedger · Tropical cyclone records</title>
+    <meta
+      name="description"
+      content="Compare tropical cyclone wind trends, peak rankings, pressure and centre positions across best-track archives."
+    />
+    <link rel="canonical" href="https://stormledger.korayoner.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="StormLedger" />
+    <meta property="og:title" content="StormLedger · How much do estimates of the same cyclone differ?" />
+    <meta property="og:description" content="Compare tropical cyclone wind trends, peak rankings, pressure and centre positions across best-track archives." />
+    <meta property="og:url" content="https://stormledger.korayoner.dev/" />
+    <meta property="og:image" content="https://stormledger.korayoner.dev/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Haiyan 2013: the Tokyo and Hong Kong central pressure estimates differ by up to 30 hPa at the same time." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/family.css" />
+    <script defer src="assets/snapshot.js"></script>
+    <script defer src="assets/wind.js"></script>
+    <script defer src="assets/trend.js"></script>
+    <script defer src="assets/revision.js"></script>
+    <script defer src="assets/identity.js"></script>
+    <script defer src="assets/atlas.js"></script>
+    <script defer src="assets/validation.js"></script>
+    <script defer src="assets/agencies.js"></script>
+    <script defer src="assets/reunion.js"></script>
+    <script defer src="assets/regimes.js"></script>
+    <script defer src="assets/breaks.js"></script>
+    <script defer src="assets/reliability.js"></script>
+    <script defer src="assets/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="inner">
+        <a href="#explore" class="brand"
+          ><img alt="" width="29" height="29" src="assets/mark.svg" />StormLedger</a
+        ><span class="author">by Koray Öner</span>
+        <nav aria-label="Studies">
+          <a href="#explore">Pressure</a><a href="#wind">Wind</a><a href="#trends">Trends</a
+          ><a href="#revisions">Revisions</a><a href="#identity">Identity</a><a href="#atlas">Atlas</a
+          ><a href="#validation">Validation</a><a href="#coverage">Coverage</a><a href="#methods">Methods</a>
+        </nav>
+        <a class="oss" href="https://oss.korayoner.dev/">All projects</a>
+        <button id="theme" aria-label="Switch colour theme" title="Switch colour theme">
+          <svg width="18" height="18" viewBox="0 0 20 20">
+            <circle cx="10" cy="10" r="8" stroke="currentColor" fill="none" stroke-width="1.6" />
+            <path d="M10 2a8 8 0 0 1 0 16" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <noscript
+        >Enable JavaScript to browse the ledger. CSV files are available in the data directory of the
+        release.</noscript
+      >
+      <p id="notice" role="status">Opening the local archive…</p>
+      <section id="explore" hidden>
+        <div class="row hero">
+          <div>
+            <h1>Cyclone pressure explorer</h1>
+            <p>
+              Compare pressure estimates and centre positions reported for the same storm at the same time.
+            </p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="note.pdf">Research note · PDF</a
+            ><button class="btn" id="full">All pairs · CSV ↓</button>
+          </div>
+        </div>
+        <div class="summary">
+          <span><b>1980–2024</b> seasons</span><span><b>2,041</b> matched storms</span
+          ><span><b>167,928</b> comparisons</span><a href="#coverage">5 pressure basins →</a>
+        </div>
+        <div class="layout">
+          <aside>
+            <div class="row">
+              <h2>Storms</h2>
+              <button id="reset">Reset</button>
+            </div>
+            <label class="search"
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+              >
+                <circle cx="8" cy="8" r="6" />
+                <path d="M13 13L18 18" /></svg
+              ><input
+                type="search"
+                id="find"
+                aria-label="Search by name, season or SID"
+                placeholder="Name, season or SID"
+            /></label>
+            <div class="controls">
+              <select id="basin" aria-label="Filter by basin">
+                <option value="">All basins</option></select
+              ><select id="order" aria-label="Order storms">
+                <option value="cases">Featured</option>
+                <option value="latest">Newest</option>
+                <option value="big">Largest gap</option>
+                <option value="most">Most pairs</option>
+              </select>
+            </div>
+            <div class="row micro"><span id="count"></span><span>Peak |Δp|</span></div>
+            <div id="list"></div>
+            <div class="row pager">
+              <button id="prev" aria-label="Previous page">←</button><span id="pages"></span
+              ><button id="next" aria-label="Next page">→</button>
+            </div>
+          </aside>
+          <article id="card" hidden>
+            <div class="row">
+              <div>
+                <div id="info" class="kicker"></div>
+                <h2 id="name"></h2>
+              </div>
+              <div class="actions">
+                <button id="share" class="btn">Copy link</button
+                ><button class="btn primary" id="export">Storm CSV ↓</button>
+              </div>
+            </div>
+            <div class="row settings">
+              <label
+                >Compare
+                <select id="pair"></select></label
+              ><span id="matches"></span>
+            </div>
+            <div class="metrics">
+              <div>Mean |Δp|<b id="avg"></b></div>
+              <div>Peak |Δp|<b id="peak"></b></div>
+              <div>Median distance<b id="median"></b></div>
+              <div>950 hPa splits<b id="splits"></b></div>
+            </div>
+            <div class="row charthead">
+              <h3 id="charttitle">Pressure difference</h3>
+              <div class="seg">
+                <button aria-pressed="true" id="pressure">hPa</button
+                ><button aria-pressed="false" id="distance">km</button>
+              </div>
+            </div>
+            <div id="plot"></div>
+            <div class="scrub">
+              <button id="earlier" aria-label="Earlier observation">‹</button
+              ><input id="time" type="range" min="0" aria-label="Matched time index" /><button
+                id="later"
+                aria-label="Later observation"
+              >
+                ›
+              </button>
+            </div>
+            <div id="point" aria-live="polite"></div>
+            <p id="explain"></p>
+            <div class="row details"><span id="stamp"></span><a href="#methods">How to read this →</a></div>
+            <details>
+              <summary>Matched observations</summary>
+              <div class="scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>UTC</th>
+                      <th>Basin</th>
+                      <th>Δp (hPa)</th>
+                      <th>km</th>
+                      <th>Flags</th>
+                      <th>Split</th>
+                    </tr>
+                  </thead>
+                  <tbody id="obs"></tbody>
+                </table>
+              </div>
+            </details>
+          </article>
+          <div id="empty" hidden>
+            <h2>No matching storms</h2>
+            <p>Try another name or season. The Atlantic basins have no eligible pairs in this edition.</p>
+            <a href="#coverage">Review coverage →</a>
+          </div>
+        </div>
+      </section>
+      <section id="coverage" hidden>
+        <h1>Pressure coverage &amp; estimates</h1>
+        <p class="subtitle">
+          Of 227,916 eligible storm times, 48,542 have two or more usable reports. An unmatched time says
+          nothing about agreement.
+        </p>
+        <div class="panel">
+          <div class="row">
+            <h2>Paired times by basin</h2>
+            <label
+              >Season
+              <select id="year">
+                <option value="">All seasons</option>
+              </select></label
+            >
+          </div>
+          <div id="bars"></div>
+          <p>
+            Each bar shows the fraction of eligible storm times with a comparison. A storm crossing a basin
+            boundary contributes to each basin at its local times.
+          </p>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2>How far apart are the estimates?</h2>
+            <button id="est" class="btn">Estimates · CSV ↓</button>
+          </div>
+          <p>
+            Compare the mean absolute difference per observation with a mean giving each storm equal weight.
+            The interval resamples whole storms. Small groups have no interval.
+          </p>
+          <div class="actions">
+            <select id="region" aria-label="Estimate basin"></select
+            ><select id="sample" aria-label="Sample">
+              <option value="all">All eligible pairs</option>
+              <option value="strict">OO flags · within 100 km</option>
+            </select>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sources</th>
+                  <th>Storms</th>
+                  <th>Pairs</th>
+                  <th>Per time</th>
+                  <th>Per storm</th>
+                  <th>95% interval</th>
+                  <th>Median km</th>
+                  <th>Splits</th>
+                </tr>
+              </thead>
+              <tbody id="estbody"></tbody>
+            </table>
+          </div>
+          <p>
+            Full 1980–2024 sample for the selected basin and filter. Pressure differences and intervals are in
+            hPa. The 950 hPa threshold is illustrative. <a href="#methods">Study design →</a>
+          </p>
+        </div>
+      </section>
+      <section id="wind" hidden>
+        <div class="row hero">
+          <div>
+            <h1>Wind rankings</h1>
+            <p>How much does a storm’s place in the record depend on the reporting agency?</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="wind.pdf">Research note 02 · PDF</a
+            ><button id="windExport" class="btn primary">Ranks · CSV ↓</button>
+          </div>
+        </div>
+        <div class="summary">
+          <span><b>1980–2024</b> seasons</span><span><b>2,504</b> matched storms</span
+          ><span><b>211,501</b> wind comparisons</span><a href="#methods">Wind protocol →</a>
+        </div>
+        <div class="windFields">
+          <label>Basin<select id="windBasin"></select></label>
+          <label
+            >Distance to land<select id="windSample">
+              <option value="all">All distances</option>
+              <option value="d100" selected>At least 100 km</option>
+              <option value="d200">At least 200 km</option>
+            </select></label
+          >
+          <label>Reporting pair<select id="windPair"></select></label>
+        </div>
+        <p id="windInfo"></p>
+        <div id="windMain">
+          <div class="windColumns">
+            <article>
+              <div class="row">
+                <h2>Rank agreement</h2>
+                <span class="kicker" id="windTotal"></span>
+              </div>
+              <p class="windSub" id="axes"></p>
+              <div id="scatter"></div>
+              <div id="picked" aria-live="polite"></div>
+              <p class="windSub">
+                Select a point or a table row. Rank 1 is the highest peak. A point on the diagonal has the
+                same rank in both archives.
+              </p>
+            </article>
+            <div class="windRight">
+              <article>
+                <h2>Same storms, same times</h2>
+                <div class="windMetrics">
+                  <div>Kendall τ-b<b id="tau"></b></div>
+                  <div>Spearman ρ<b id="rho"></b></div>
+                  <div>Top 10 overlap<b id="topTen"></b></div>
+                  <div>Median rank gap<b id="middle"></b></div>
+                </div>
+                <p class="windSub">
+                  Ties share ranks and any remaining top-ten places. <span id="tieRange"></span>
+                </p>
+              </article>
+              <article>
+                <h2 id="scenarioTitle">Conversion sensitivity</h2>
+                <div id="scenarios"></div>
+                <p class="windSub" id="windNote"></p>
+              </article>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="row">
+              <h2>Storm ledger</h2>
+              <div class="actions">
+                <input
+                  class="btn"
+                  type="search"
+                  id="windFind"
+                  aria-label="Find a ranked storm"
+                  placeholder="Name, year or SID"
+                /><select id="windSort" aria-label="Sort by">
+                  <option value="rank_a">First source</option>
+                  <option value="rank_b">Second source</option>
+                  <option value="gap">Largest rank gap</option>
+                </select>
+              </div>
+            </div>
+            <p>
+              Peaks are taken separately over the same matched times. Lag is the second peak time minus the
+              first, using the earliest occurrence of each peak. Search preserves the ranks in the complete
+              sample.
+            </p>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Storm</th>
+                    <th>Season</th>
+                    <th>Shared times</th>
+                    <th id="leftName"></th>
+                    <th id="rightName"></th>
+                    <th>Rank gap</th>
+                    <th>Lag (h)</th>
+                  </tr>
+                </thead>
+                <tbody id="windRows"></tbody>
+              </table>
+            </div>
+            <div class="row pager">
+              <button id="windPrev" aria-label="Previous rank page">←</button><span id="windPages"></span
+              ><button id="windNext" aria-label="Next rank page">→</button>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="windStats">All estimates · CSV ↓</button
+          ><button class="btn" id="windScopes">Coverage · CSV ↓</button
+          ><button class="btn" id="windLink">Copy study link</button>
+        </div>
+        <p class="windSub">
+          The three distance samples overlap. Only groups with at least 30 storms enter the rankings. No
+          pressure report is required. Wind and pressure coverage differ.
+        </p>
+      </section>
+      <section id="trends" hidden>
+        <div class="row hero">
+          <div>
+            <h1>Wind trends</h1>
+            <p>How does the historical trend change when a different archive measures the same storms?</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="trend.pdf">Research note · PDF</a
+            ><button class="btn" id="tAll">All fits · CSV ↓</button>
+          </div>
+        </div>
+        <div class="summary">
+          <span><b>1980–2024</b> seasons</span><span><b>3</b> basins with estimates</span
+          ><span><b>104</b> main fits</span><span><b>144</b> additional starts</span
+          ><a href="#methods">Trend protocol →</a>
+        </div>
+        <div class="windFields" id="tFilters">
+          <label>Basin<select id="tBasin"></select></label>
+          <label>Reporting pair<select id="tPair"></select></label>
+          <label>Shared times<select id="tClock"></select></label>
+          <label>Distance to land<select id="tSample"></select></label>
+          <label>Wind scale<select id="tScale"></select></label>
+          <label>Seasons<select id="tStart"></select></label>
+        </div>
+        <div class="row" id="tStrip">
+          <span id="tN" role="status"></span>
+          <div class="actions">
+            <button id="tCopy" class="btn">Copy link</button
+            ><button id="tCsv" class="btn">Seasons · CSV ↓</button>
+          </div>
+        </div>
+        <div id="tResult" class="windColumns">
+          <div class="panel">
+            <div class="row">
+              <h2>Seasonal means</h2>
+              <select id="tView" aria-label="Chart series">
+                <option value="gap">Paired gap</option>
+                <option value="levels">Both archives</option>
+              </select>
+            </div>
+            <div id="tLegend"></div>
+            <div id="tChart"></div>
+            <input type="range" aria-label="Inspect season" id="tYear" max="2024" value="2024" />
+            <div id="tRead" aria-live="polite"></div>
+            <p class="windSub">
+              Each storm contributes its peak across shared reports to the seasonal mean. Missing years
+              interrupt the line. Dashed lines show ordinary least squares (OLS) fits.
+            </p>
+          </div>
+          <div class="panel">
+            <h2>Change per decade</h2>
+            <div id="tCards"></div>
+            <p id="tSummary" class="windSub"></p>
+            <h2>Start year sensitivity</h2>
+            <div id="tWindows"></div>
+            <p class="windSub" id="tScan"></p>
+            <p class="windSub">
+              Intervals use a two-year Newey–West lag. The windows overlap. Each season has equal weight.
+            </p>
+          </div>
+        </div>
+        <div id="tFail" class="panel" hidden>
+          <h2>Insufficient seasonal coverage</h2>
+          <p id="tReason"></p>
+        </div>
+        <div class="panel" id="tDetails">
+          <h2>Robustness checks</h2>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Wind series</th>
+                  <th>OLS</th>
+                  <th>Approx. 95% interval</th>
+                  <th>Theil–Sen</th>
+                  <th>Omit one season · range</th>
+                </tr>
+              </thead>
+              <tbody id="tStats"></tbody>
+            </table>
+          </div>
+          <p class="windSub" id="tLag"></p>
+          <p id="tKnot"></p>
+          <p id="tHistory"></p>
+        </div>
+        <details class="panel">
+          <summary>Seasonal coverage and values</summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Season</th>
+                  <th>Storms</th>
+                  <th>Times</th>
+                  <th id="tA"></th>
+                  <th id="tB"></th>
+                  <th>Gap · kt</th>
+                </tr>
+              </thead>
+              <tbody id="tRows"></tbody>
+            </table>
+          </div>
+        </details>
+        <p class="windSub">
+          The quantity here is the mean of matched storm peaks. Changes in reporting, storm composition or
+          observation frequency can shift it. These estimates cannot establish a global climate trend.
+        </p>
+      </section>
+      <section id="revisions" hidden>
+        <div class="row hero">
+          <div>
+            <h1>Archive revisions</h1>
+            <p>What changed when the same storm record was published again?</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="revisions.pdf">Research note · PDF</a
+            ><button class="btn" id="rCSV">Selection · CSV ↓</button>
+          </div>
+        </div>
+        <div class="summary">
+          <span><b>3</b> IBTrACS editions</span><span><b>7</b> basins</span
+          ><span><b>1851–2022</b> main comparison</span><a href="#methods">Matching protocol →</a>
+        </div>
+        <div id="rFilters" class="windFields">
+          <label
+            >Archive comparison<select id="rVersion">
+              <option value="modern">v04r00 → v04r01</option>
+              <option value="legacy">v03r09 → v04r00</option>
+            </select></label
+          >
+          <label
+            >Measure<select id="rMetric">
+              <option value="wind">Wind · kt</option>
+              <option value="pressure">Pressure · hPa</option>
+            </select></label
+          >
+          <label>Basin<select id="rBasin"></select></label>
+          <label>Reporting source<select id="rProvider"></select></label>
+          <label>Season range<select id="rEra"></select></label>
+        </div>
+        <p class="windSub" id="rContext"></p>
+        <div class="windMetrics" id="rTotals" role="status"></div>
+        <div class="row" id="rExamples">
+          <span>Case studies</span> <button data-case="0">Kenanga · 2019</button
+          ><button data-case="1">Ginger · 1971</button><button data-case="2">Fiona · 2003</button>
+          <button id="rReset">Reset filters</button>
+        </div>
+        <div class="revLayout">
+          <div class="panel" id="rPicker">
+            <h2>Storm records</h2>
+            <input
+              type="search"
+              class="search"
+              id="rFind"
+              placeholder="Storm name or SID"
+              aria-label="Search storm records"
+            />
+            <select id="rMode" aria-label="Record type">
+              <option value="changes">Changed values</option>
+              <option value="extremes">Changed full extremes</option>
+              <option value="cross">Threshold crossings</option>
+              <option value="coverage">One-sided observations</option>
+              <option value="all">All records</option>
+            </select>
+            <div id="rList"></div>
+            <div class="row">
+              <button id="rPrev" class="btn" aria-label="Previous records">←</button><span id="rPages"></span
+              ><button class="btn" id="rNext" aria-label="Next records">→</button>
+            </div>
+          </div>
+          <div>
+            <div class="panel" id="rZero" hidden>
+              <h2>No matching records</h2>
+              <p>
+                Try another record type or widen the selection. The counts above use the archive filters,
+                before the record search.
+              </p>
+            </div>
+            <div class="panel" id="rStory">
+              <div class="row">
+                <div>
+                  <span class="kicker" id="rMeta"></span>
+                  <h2 id="rTitle"></h2>
+                </div>
+                <div class="actions">
+                  <button class="btn" id="rLink">Copy link</button
+                  ><button class="btn" id="rEvents">Changes · CSV ↓</button>
+                </div>
+              </div>
+              <p id="rCaption"></p>
+              <h3 id="rExtreme"></h3>
+              <div class="windMetrics" id="rDecomp"></div>
+              <div id="rMeaning" class="windSub"></div>
+              <div id="rChart"></div>
+              <div id="rRead" class="windSub"></div>
+              <details id="rDetail">
+                <summary>Changed reports by UTC</summary>
+                <div class="scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>UTC</th>
+                        <th>Change</th>
+                        <th>Threshold</th>
+                      </tr>
+                    </thead>
+                    <tbody id="rBody"></tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>Where the archive changed</h2>
+          <p class="windSub">
+            Counts use the archive filters. The record search only changes the list and selected storm. Each
+            denominator counts matched provider reports for one metric. A dash marks an undefined rate.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Basin</th>
+                  <th>Matched</th>
+                  <th>Changed</th>
+                  <th>Share</th>
+                  <th>Earlier only</th>
+                  <th>Later only</th>
+                  <th>Entered</th>
+                  <th>Exited</th>
+                </tr>
+              </thead>
+              <tbody id="rRegions"></tbody>
+            </table>
+          </div>
+          <p id="rThreshold" class="windSub"></p>
+        </div>
+      </section>
+      <section id="reliability" hidden>
+        <div class="row hero">
+          <div>
+            <h1>Historical data reliability</h1>
+            <p>Which parts of the cyclone record can we compare across years, publications and editions?</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="reliability.pdf">Study 12 · PDF</a
+            ><button class="btn" id="relShare">Copy link</button>
+          </div>
+        </div>
+        <div class="summary">
+          <a href="#atlas">← Atlas</a><span>8 institutions · 11 diagnostics</span><span>1980–2024 · UTC</span
+          ><button id="relAll">All periods · CSV ↓</button>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2 id="relAgency"></h2>
+            <div class="actions">
+              <select id="relSeries" aria-label="Diagnostic"></select
+              ><select id="relPeriod" aria-label="UTC period"></select>
+            </div>
+          </div>
+          <p id="relMeasure"></p>
+          <div id="relMetrics"></div>
+          <div class="row">
+            <h3>Annual evidence</h3>
+            <select id="relYear" aria-label="Inspect year"></select>
+          </div>
+          <div id="relPlot"></div>
+          <div id="relDetail" aria-live="polite"></div>
+          <div class="row">
+            <p class="relHint">
+              Top row shows storm counts. Other rows show the share matched. A dash means no denominator.
+            </p>
+            <button class="btn" id="relAnnual">Annual CSV ↓</button>
+          </div>
+        </div>
+        <div class="relColumns">
+          <div class="panel">
+            <h2>Agency publication</h2>
+            <p id="relNative"></p>
+            <p id="relCheck"></p>
+          </div>
+          <div class="panel">
+            <h2>Archive editions</h2>
+            <p id="relEdit"></p>
+            <p id="relFlags"></p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2>Historical context</h2>
+            <div class="actions">
+              <a id="relHistory" class="btn">Practice register →</a
+              ><a id="relScan" class="btn">Break tests →</a>
+            </div>
+          </div>
+          <p id="relEvent"></p>
+          <p id="relTest"></p>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2 id="relTitle"></h2>
+            <button class="btn" id="relCSV">Period CSV ↓</button>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Diagnostic</th>
+                  <th>Years</th>
+                  <th>≥5 storms</th>
+                  <th>Paired</th>
+                  <th>Agree</th>
+                  <th>Shared keys</th>
+                  <th>Changed</th>
+                  <th>Old only</th>
+                  <th>New only</th>
+                </tr>
+              </thead>
+              <tbody id="relTable"></tbody>
+            </table>
+          </div>
+          <p>
+            Select a diagnostic to inspect its sample. “Agree” uses publication pairs. “Changed” uses shared
+            edition keys through 2022. Dashes indicate untested or undefined comparisons. Each row has its own
+            eligibility rules.
+          </p>
+          <p>
+            Five reporting storms is a descriptive screen. It does not establish adequate precision. Agreement
+            can reflect shared inputs. None of these measures ranks agencies by accuracy.
+          </p>
+        </div>
+      </section>
+      <section id="breaks" hidden>
+        <div class="row hero">
+          <div>
+            <h1>Structural break observatory</h1>
+            <p>
+              Where does an annual series shift most, and does the timing agree with the historical record?
+            </p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="#reliability">Data reliability →</a>
+            <a class="btn" href="breaks.pdf">Study 11 · PDF</a
+            ><button class="btn" id="bShare">Copy link</button>
+          </div>
+        </div>
+        <div class="summary">
+          <a href="#regimes">← Historical regimes</a><span>1980–2024 · UTC</span
+          ><span>11 series · one split each</span><span>6 years per side</span
+          ><button id="bAll">Summary · CSV ↓</button>
+        </div>
+        <div class="bLayout">
+          <div class="panel">
+            <div class="row">
+              <h2>Annual evidence</h2>
+              <select id="bSeries" aria-label="Historical diagnostic"></select>
+            </div>
+            <p id="bMeasure"></p>
+            <div class="bLegend">
+              <span>Annual value</span><span>Rank maximum</span><span>Documented date</span>
+            </div>
+            <div id="bGraphic"></div>
+            <div class="row">
+              <select id="bYear" aria-label="First year of later period"></select
+              ><button id="bPeak">Return to maximum</button><button id="bCSV">Scores · CSV ↓</button>
+            </div>
+            <div class="sFacts" id="bSides" aria-live="polite"></div>
+            <p id="bHover"></p>
+          </div>
+          <div class="panel">
+            <div class="row">
+              <h2>Timing check</h2>
+              <a id="bHistory">Study 10 →</a>
+            </div>
+            <div id="bDates"></div>
+            <div id="bStatus"></div>
+            <p id="bCompare"></p>
+            <p id="bStability"></p>
+            <p id="bNative"></p>
+            <a id="bSource" rel="noreferrer"></a>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2>Which results depend on the test?</h2>
+            <select id="bPlan" aria-label="Permutation model">
+              <option value="0">3-year blocks · primary</option>
+              <option value="1">Single years</option>
+              <option value="2">5-year blocks</option>
+              <option value="3">3-year blocks · fixed tail</option>
+              <option value="4">3-year blocks · report weights</option>
+            </select>
+          </div>
+          <p id="bPrompt"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Annual series</th>
+                  <th>First maximum</th>
+                  <th>All maxima</th>
+                  <th>Raw p</th>
+                  <th>Holm p</th>
+                  <th>At 5%</th>
+                </tr>
+              </thead>
+              <tbody id="bTable"></tbody>
+            </table>
+          </div>
+          <p id="bPerm"></p>
+          <div class="row">
+            <button id="bTests">All tests · CSV ↓</button><button id="bPub">Native checks · CSV ↓</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2 id="bSupportTitle"></h2>
+            <button id="bSupportCSV">All series · CSV ↓</button>
+          </div>
+          <p>
+            Require more storms in every year, then rescan the longest continuous run. This changes the dates
+            under study. The table always uses storm weights. No further p-values are calculated.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Storms per year ≥</th>
+                  <th>Eligible years</th>
+                  <th>Longest run</th>
+                  <th>Run length</th>
+                  <th>First maximum</th>
+                </tr>
+              </thead>
+              <tbody id="bSupport"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>How to read this screen</h2>
+          <p>
+            Each eligible year receives one vote. Within a year, the main measure gives each storm equal
+            weight. The report alternative gives each eligible report equal weight. Gaps are never
+            interpolated. Only the longest continuous run enters the scan.
+          </p>
+          <p>
+            A higher score means the two sides separate more clearly in rank. Every randomization repeats the
+            entire search. The Holm adjustment covers 11 series within the selected model. The test assumes
+            that the complete blocks are exchangeable. Trends, changes in storm composition and dependence
+            across blocks can violate that assumption.
+          </p>
+          <p>
+            A steady trend can also produce a high score. A selected year is a diagnostic candidate. It cannot
+            establish when a procedure actually changed, or whether storm intensity changed. The native checks
+            use matched NHC reports or the separate Hong Kong files and carry no additional significance
+            tests.
+          </p>
+        </div>
+      </section>
+
+      <section id="regimes" hidden>
+        <div class="row hero">
+          <div>
+            <h1>Historical measurement regime atlas</h1>
+            <p>When did the practice change, and how far back does the field appear in today’s archive?</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="#breaks">Break observatory →</a>
+            <a class="btn" href="regimes.pdf">Study 10 · PDF</a
+            ><button class="btn" id="gShare">Copy link</button>
+          </div>
+        </div>
+        <div class="summary">
+          <a href="#atlas">← Spatial atlas</a><span>1980–2024 · UTC years</span
+          ><span>8 agencies · 11 series</span><span>IBTrACS v04r01</span
+          ><a href="#sources">Agency comparison →</a>
+        </div>
+        <div class="gLayout">
+          <div id="gMenu">
+            <label for="gSeries">Agency and measure</label
+            ><select id="gSeries"></select>
+            <div id="gList" role="group" aria-label="Historical series"></div>
+          </div>
+          <div class="panel" id="gFocus">
+            <div class="row"><b id="gBadge"></b><button id="gAnnual">Annual data · CSV ↓</button></div>
+            <h2 id="gTitle"></h2>
+            <p id="gMeasure"></p>
+            <div id="gKey">
+              <span>Annual value</span><span>Documented transition</span><span>Selected windows</span>
+            </div>
+            <div id="gChart"></div>
+            <div class="row">
+              <select id="gYear" aria-label="Inspect UTC year"></select
+              ><span id="gInspect" aria-live="polite"></span>
+            </div>
+            <p id="gHistory"></p>
+            <p id="gNote"></p>
+            <a id="gRef" rel="noreferrer"></a>
+          </div>
+        </div>
+        <div class="panel" id="gCheck">
+          <div class="row">
+            <h2 id="gCheckTitle"></h2>
+            <button id="gDirect">Source check · CSV ↓</button>
+          </div>
+          <p id="gDetail"></p>
+          <div id="gDirectChart"></div>
+          <p id="gRead"></p>
+          <div id="gCross" class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>UTC years</th>
+                  <th>Pairs</th>
+                  <th>IBTrACS positive</th>
+                  <th>HURDAT2 positive</th>
+                  <th>IBTrACS only</th>
+                </tr>
+              </thead>
+              <tbody id="gCrossRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2>Before and after</h2>
+            <div class="actions">
+              <select id="gWidth" aria-label="Years per side">
+                <option value="3">3 years each side</option>
+                <option value="5">5 years each side</option>
+                <option value="10">10 years each side</option></select
+              ><select id="gWeight" aria-label="Weighting">
+                <option value="storm">Equal storm-years</option>
+                <option value="report">Equal reports</option>
+              </select>
+            </div>
+          </div>
+          <p id="gRule"></p>
+          <div id="gSummary" class="sFacts" aria-live="polite"></div>
+          <p id="gRange"></p>
+          <details>
+            <summary>Compare all window and weighting choices</summary>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Years per side</th>
+                    <th>Weight</th>
+                    <th>Before</th>
+                    <th>After</th>
+                    <th>Change</th>
+                    <th>Omit one year</th>
+                  </tr>
+                </thead>
+                <tbody id="gRows"></tbody>
+              </table>
+            </div>
+          </details>
+          <div class="row">
+            <button id="gWindows">All contrasts · CSV ↓</button
+            ><a id="gReu" href="#reunion">Study 09 · Wind factors →</a>
+          </div>
+        </div>
+        <p>
+          Series reflect each provider’s own reporting domain. Observations can share underlying evidence.
+          These comparisons cannot identify a policy effect, climate trend or agency accuracy ranking.
+          <a
+            href="https://www.ncei.noaa.gov/sites/default/files/2025-09/IBTrACS_v04r01_column_documentation.pdf"
+            >NOAA field guide</a
+          >
+          · <a href="#methods">Methods and credits</a>
+        </p>
+      </section>
+
+      <section id="atlas" hidden>
+        <div class="row hero">
+          <div>
+            <h1>Cyclone disagreement atlas</h1>
+            <p>Where do agencies place the same storm, and how far apart are their estimates?</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="#regimes">Historical regimes →</a>
+            <a class="btn primary" href="#reliability">Data reliability →</a>
+            <a class="btn" href="atlas.pdf">Research note · PDF</a
+            ><button class="btn" id="aCSV">Grid · CSV ↓</button
+            ><button class="btn" id="aLink">Copy link</button>
+          </div>
+        </div>
+        <div class="summary" id="aScope"></div>
+        <div class="windFields" id="aControls">
+          <label
+            >Measure<select id="aMetric">
+              <option value="position">Centre separation · km</option>
+              <option value="pressure">Pressure gap · hPa</option>
+              <option value="wind">10-minute wind gap · kt</option>
+              <option value="motion">24 h displacement gap · km</option>
+            </select></label
+          >
+          <label>Reporting pair<select id="aPair"></select></label>
+          <label
+            >Archive seasons<select id="aPeriod">
+              <option value="all">1980–2024</option>
+              <option>1980-1994</option>
+              <option>1995-2009</option>
+              <option>2010-2024</option>
+              <option value="change">Change · late − early</option>
+            </select></label
+          >
+          <label
+            >Grid<select id="aGrid">
+              <option value="10">10° × 10°</option>
+              <option value="5">5° × 5°</option>
+            </select></label
+          >
+          <label
+            >Min. storms<select id="aMin">
+              <option>10</option>
+              <option>20</option>
+              <option>30</option>
+            </select></label
+          >
+        </div>
+        <div class="aColumns">
+          <div class="panel aChart">
+            <div class="row">
+              <h2 id="aTitle"></h2>
+              <div class="actions">
+                <button id="aZoom" aria-pressed="false">Enlarge</button><button id="aReset">Reset</button>
+              </div>
+            </div>
+            <div id="aMap"></div>
+            <div id="aLegend"></div>
+            <p id="aRead"></p>
+            <small>Pacific-centred grid · Land outlines by Natural Earth · No political boundaries</small>
+          </div>
+          <div class="panel aInspect">
+            <h2>Inspect a cell</h2>
+            <select aria-label="Grid cell" id="aCell"></select>
+            <div id="aDetails" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="panel aBasin">
+          <div class="row">
+            <h2>Basin comparison</h2>
+            <button id="aRegionCSV">Basin data · CSV ↓</button>
+          </div>
+          <p id="aHelp"></p>
+          <div class="scroll">
+            <table>
+              <thead id="aHeaders"></thead>
+              <tbody id="aRows"></tbody>
+            </table>
+          </div>
+          <p>
+            Each storm has equal weight within its basin. A storm can cross basins or grid cells. Counts
+            cannot be added across rows. The two Atlantic basins have no eligible pairs in this edition.
+          </p>
+        </div>
+        <div class="panel aCase">
+          <h2>Case study · Tokyo and Hong Kong</h2>
+          <p>
+            In the western North Pacific, the mean distance between these two reported centres fell from 36.90
+            km in 1980–1994 to 26.87 km in 2010–2024. Holding the reporting pair fixed still leaves
+            differences in observing systems and storms. Closer agreement alone cannot tell us which centre
+            was more accurate.
+          </p>
+          <a href="#atlas?metric=position&amp;pair=TOKYO~HKO&amp;period=change&amp;grid=10&amp;min=10"
+            >Compare the three periods on a common grid →</a
+          >
+        </div>
+      </section>
+      <section id="identity" hidden>
+        <div class="row hero">
+          <div>
+            <h1>Storm identity</h1>
+            <p>Follow a cyclone across archive editions when its identifier or track changes.</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="identity.pdf">Research note · PDF</a
+            ><button class="btn" id="iExport">Cases · CSV ↓</button>
+          </div>
+        </div>
+        <div class="summary">
+          <span><b>1851–2022</b> seasons</span><span><b>408</b> one-sided IDs</span
+          ><span><b>105</b> candidate pairs</span><a href="#methods">Linkage protocol →</a>
+        </div>
+        <div class="row iExamples">
+          <span>Explore</span><button id="iSplit">Sagar &amp; Mekunu · 2018</button
+          ><button id="iMerge">Lucas · 2021</button><button id="iMatch">Iris · 2018</button
+          ><button id="iUnknown">Muifa · 2022</button>
+        </div>
+        <div class="revLayout">
+          <div class="panel iPicker">
+            <div class="row">
+              <h2>Case index</h2>
+              <button id="iReset">Reset</button>
+            </div>
+            <input
+              type="search"
+              id="iFind"
+              class="search"
+              placeholder="Name or storm ID"
+              aria-label="Search the case index"
+            />
+            <select id="iClass" aria-label="Evidence category"></select
+            ><select id="iBasin" aria-label="Basin"></select>
+            <div id="iList"></div>
+            <div class="row">
+              <button id="iPrev" class="btn" aria-label="Previous cases">←</button><small id="iPages"></small
+              ><button id="iNext" class="btn" aria-label="Next cases">→</button>
+            </div>
+          </div>
+          <div>
+            <div id="iEmpty" class="panel" hidden>
+              <h2>No cases found</h2>
+              <p>Clear the search or choose another category.</p>
+            </div>
+            <div class="panel" id="iCase">
+              <div class="row">
+                <div>
+                  <span class="kicker" id="iMeta"></span>
+                  <h2 id="iTitle"></h2>
+                </div>
+                <button class="btn" id="iCopy">Copy link</button>
+              </div>
+              <p id="iWhy"></p>
+              <div class="iDiagram" id="iDiagram"></div>
+              <div id="iClock"></div>
+              <p class="windSub" id="iHint"></p>
+              <div class="windMetrics" id="iNumbers"></div>
+              <p class="windSub" id="iReplay"></p>
+              <details id="iDetails">
+                <summary>Compare all linked tracks</summary>
+                <div class="scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Earlier ID</th>
+                        <th>Later ID</th>
+                        <th>Times</th>
+                        <th>Median km</th>
+                        <th>P90 km</th>
+                        <th>ATCF</th>
+                        <th>Nature changes</th>
+                      </tr>
+                    </thead>
+                    <tbody id="iRows"></tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2>What changes under a different matching rule?</h2>
+            <button id="iSave" class="btn">Replay · CSV ↓</button>
+          </div>
+          <p class="windSub">
+            The reference comparison keeps the original storm IDs. Each scenario changes only the ID
+            requirement for eligible one-to-one candidates. The remaining keys must still agree exactly.
+            Counts combine wind and pressure fields.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Scenario</th>
+                  <th>Pairs</th>
+                  <th>Added matches</th>
+                  <th>Added changes</th>
+                  <th>Overall share changed</th>
+                </tr>
+              </thead>
+              <tbody id="iScenarios"></tbody>
+            </table>
+          </div>
+          <p class="windSub">
+            The conservative scenario requires the strict distance screen, the same single ATCF code and no
+            counterpart with another track role. All scenarios are exploratory. The original
+            <a href="#revisions">revision estimates</a> are preserved.
+          </p>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2>Storm type across editions</h2>
+            <select id="iGroup" aria-label="Track group">
+              <option value="same_sid">Same storm ID</option>
+              <option value="candidate">Candidate pairs</option>
+            </select>
+          </div>
+          <p id="iTypes" class="windSub"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Earlier ↓ / Later →</th>
+                  <th>DS</th>
+                  <th>TS</th>
+                  <th>ET</th>
+                  <th>SS</th>
+                  <th>NR</th>
+                  <th>MX</th>
+                </tr>
+              </thead>
+              <tbody id="iMatrix"></tbody>
+            </table>
+          </div>
+          <p class="windSub">
+            Each cell counts shared six-hour UTC slots. A change from NR means a previously unreported label
+            became available. This comparison uses the archive's combined NATURE field.
+          </p>
+        </div>
+      </section>
+      <section id="reunion" hidden>
+        <div class="row hero">
+          <div>
+            <h1>La Réunion · tracing the differences</h1>
+            <p>How much do coordinate precision and historical wind conventions matter?</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="reunion.pdf">Study 09 · PDF</a
+            ><button id="uLink" class="btn">Copy link</button>
+          </div>
+        </div>
+        <div class="summary">
+          <a href="#sources?feed=REU">← Agency comparison</a><span>Météo-France · Southwest Indian Ocean</span
+          ><span>IBTrACS v04r01 · REUNION</span><button id="uCSV">Annual data · CSV ↓</button>
+        </div>
+        <div class="sLayout">
+          <div class="panel">
+            <div class="row">
+              <h2>Agreement by UTC year</h2>
+              <select id="uYear" aria-label="Inspect UTC year or period"></select>
+            </div>
+            <p>
+              Select a bar to inspect a year. Each bar covers all shared reporting slots that year. Concurrent
+              storms can share a time.
+            </p>
+            <div id="uPlot"></div>
+            <div id="uKey">
+              <span>Original precision</span><span>Gain at 0.1°</span><span>Still different</span>
+            </div>
+            <div class="sFacts" id="uFacts" aria-live="polite"></div>
+            <p id="uBounds"></p>
+          </div>
+          <div class="panel">
+            <div class="row">
+              <h2>Residual by field</h2>
+              <select id="uOrder" aria-label="Order of field comparisons">
+                <option value="mean">All six orders</option>
+              </select>
+            </div>
+            <p id="uExplain"></p>
+            <div id="uBars"></div>
+            <p id="uCaution"></p>
+            <button id="uSub">Field subsets · CSV ↓</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2>Wind scale · historical sensitivity</h2>
+            <select id="uSample" aria-label="Wind comparison sample">
+              <option value="screen">Same position and pressure</option>
+              <option value="any">All paired winds</option>
+            </select>
+          </div>
+          <p id="uSampleText"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>UTC years</th>
+                  <th>Wind pairs</th>
+                  <th>Gap at 1.00×</th>
+                  <th>Gap at 1.10×</th>
+                  <th>Change in gap</th>
+                </tr>
+              </thead>
+              <tbody id="uWindows"></tbody>
+            </table>
+          </div>
+          <p id="uWindNote"></p>
+          <p id="uDrop"></p>
+          <button id="uStability">Period sensitivity · CSV ↓</button>
+          <p>
+            <a href="https://doi.org/10.1175/BAMS-87-9-Velden">Velden et al. (2006)</a> describe a change in
+            the local Dvorak wind factor from 0.80 to 0.88 in the 1999–2000 season. We test their ratio on the
+            archive side only. The two calendar years are shown separately as a transition window. The files
+            do not establish which processing steps produced these gaps.
+          </p>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2>One record per side · <span id="uPeriod"></span></h2>
+            <button id="uExport">Patterns · CSV ↓</button>
+          </div>
+          <p id="uUnique"></p>
+          <details>
+            <summary>Show all 16 combinations</summary>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Differences after rounding</th>
+                    <th>Slots</th>
+                    <th>Share</th>
+                  </tr>
+                </thead>
+                <tbody id="uMasks"></tbody>
+              </table>
+            </div>
+          </details>
+          <p>
+            Missingness records a difference in availability. A numeric pressure or wind difference requires
+            both measurements. A shared missing code counts as agreement. Timing alone cannot confirm storm
+            identity.
+          </p>
+        </div>
+        <p>
+          Analysis by StormLedger using Météo-France, RSMC La Réunion (updated 31 August 2026, Open Licence
+          2.0) and NOAA NCEI IBTrACS v04r01 (13 December 2026). <a href="#methods">Methods and sources →</a>
+        </p>
+      </section>
+
+      <section id="sources" hidden>
+        <div class="row hero">
+          <div>
+            <h1>Agency source comparison</h1>
+            <p>How much of each original publication can be recovered in IBTrACS?</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="#reunion">La Réunion · Study 09 →</a>
+            <a class="btn" href="sources.pdf">Study 08 · PDF</a
+            ><button class="btn" id="sLink">Copy link</button>
+          </div>
+        </div>
+        <div class="summary">
+          <span><b>43</b> source files</span><span><b>87,039</b> agency records</span
+          ><span><b>87,928</b> archive records</span><a href="#validation">Study 07 · Tokyo validation →</a>
+        </div>
+        <div id="sTabs" role="group" aria-label="Agency publication"></div>
+        <div class="sLayout">
+          <div class="panel">
+            <div class="row">
+              <h2 id="sTitle"></h2>
+              <button id="sCSV">Annual data · CSV ↓</button>
+            </div>
+            <p id="sMethod"></p>
+            <div class="row">
+              <h3>Agreement by UTC year</h3>
+              <select id="sMode" aria-label="Agreement measure">
+                <option value="exact">All fields</option>
+                <option value="tenth_exact">All fields at 0.1°</option>
+                <option value="same_position">Position only</option>
+                <option value="complete_exact">Complete records only</option>
+              </select>
+            </div>
+            <div id="sPlot"></div>
+            <div class="sLegend">
+              <span>Matched</span><span>Different</span><span>100% = shared slots in each year</span>
+            </div>
+            <p id="sHint"></p>
+            <div class="sFacts" id="sTotals"></div>
+          </div>
+          <div class="panel">
+            <div class="row">
+              <h2>Inspect a year</h2>
+              <select id="sYear" aria-label="UTC year"></select>
+            </div>
+            <div id="sInspect" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2>Reconcile the counts</h2>
+            <button id="sAll">Four series · CSV ↓</button>
+          </div>
+          <p>
+            Agreement counts are conditional on shared slots. A missing value can match a missing value in the
+            all-fields comparison. Use complete records to require measured pressure and wind on both sides.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Publication</th>
+                  <th>Agency only</th>
+                  <th>IBTrACS only</th>
+                  <th>Shared</th>
+                  <th>Exact</th>
+                  <th>Different</th>
+                  <th>At 0.1°</th>
+                </tr>
+              </thead>
+              <tbody id="sCompare"></tbody>
+            </table>
+          </div>
+          <p>
+            For Hong Kong and La Réunion, several storms may share a UTC. Counts preserve multiplicity and
+            cannot prove individual storm identity. HURDAT2 uses storm code and UTC. Differences can reflect
+            reporting scope, file editions and precision. These rows do not rank agencies.
+          </p>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2>Tokyo and Hong Kong · both sources checked</h2>
+            <button id="sDual">Window data · CSV ↓</button>
+          </div>
+          <p>
+            Of 23,863 simultaneous reports in 1985–2024, 23,643 have matching fields in both agency
+            publications. The study uses the original IBTrACS locations throughout. The source screen only
+            selects times.
+          </p>
+          <div class="row">
+            <label
+              >Season windows
+              <select id="sWindows">
+                <option value="aligned">Study 07 boundaries</option>
+                <option value="equal">Equal 13-year windows</option>
+              </select></label
+            ><b id="sDelta"></b>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Seasons</th>
+                  <th>Paired times</th>
+                  <th>Both matched</th>
+                  <th>Storms retained</th>
+                  <th>All · km</th>
+                  <th>Screened · km</th>
+                </tr>
+              </thead>
+              <tbody id="sWindowsBody"></tbody>
+            </table>
+          </div>
+          <p id="sCaution"></p>
+        </div>
+        <div class="panel">
+          <h2>Sources and reuse</h2>
+          <p>
+            Derived by StormLedger from NOAA NCEI IBTrACS, NOAA NHC HURDAT2, Météo-France RSMC La Réunion (31
+            August 2026), the Japan Meteorological Agency and Hong Kong Observatory via DATA.GOV.HK. The
+            Government of the Hong Kong SAR and relevant organisations retain intellectual property rights in
+            the source data. These comparisons are independent research. No agency endorsement is implied.
+          </p>
+          <p>
+            <a href="https://data.gov.hk/en-data/dataset/hk-hko-rss-tropical-cyclone-best-track-data">HKO</a>
+            ·
+            <a
+              href="https://www.data.gouv.fr/datasets/historique-des-cyclones-tropicaux-du-sud-ouest-de-locean-indien"
+              >Météo-France</a
+            >
+            · <a href="https://www.nhc.noaa.gov/data/">NHC</a> ·
+            <a href="https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/besttrack.html">JMA</a> ·
+            <a href="https://doi.org/10.25921/82ty-9e16">IBTrACS</a>
+          </p>
+        </div>
+      </section>
+      <section id="validation" hidden>
+        <div class="row hero">
+          <div>
+            <h1>How stable are the results?</h1>
+            <p>Trace Tokyo reports back to the source and compare changes across basins.</p>
+          </div>
+          <div class="actions">
+            <a class="btn" href="#sources">Agency comparison →</a
+            ><a class="btn" href="study.pdf">Study · PDF</a><button id="vShare" class="btn">Copy link</button>
+          </div>
+        </div>
+        <div class="summary">
+          <span><b>1980–2024</b> archive seasons</span><span><b>62</b> basin and pair groups</span
+          ><span><b>10</b> meet the study threshold</span><a href="#atlas">Explore the atlas →</a>
+        </div>
+        <div class="vLayout">
+          <div class="panel">
+            <div class="row">
+              <h2>Change in centre separation</h2>
+              <button id="vSave">Results · CSV ↓</button>
+            </div>
+            <p>
+              Mean distance in 2010–2024 minus 1980–1994, in km. Negative values indicate closer agreement.
+            </p>
+            <div class="windFields">
+              <label
+                >Ocean basin<select id="vBasin">
+                  <option value="all">All qualifying basins</option>
+                  <option value="WP">Western North Pacific</option>
+                  <option value="SI">South Indian</option>
+                  <option value="SP">South Pacific</option>
+                </select></label
+              >
+              <label
+                >Resampling block<select id="vBlock">
+                  <option value="1">1 season</option>
+                  <option value="3" selected>3 seasons</option>
+                  <option value="5">5 seasons</option>
+                </select></label
+              >
+            </div>
+            <div class="vKey">
+              <span>● Storm mean</span><span>○ Capped at 100 km</span><span>━ Central 95% of resamples</span>
+            </div>
+            <div id="vPlot"></div>
+            <p>
+              Each period, including 1995–2009, must have at least 30 storms across 10 seasons. Bars use
+              20,000 season-block draws per pair. Pairs often share storms, so the rows are dependent.
+            </p>
+            <button id="vScreen">All 62 screening decisions · CSV ↓</button>
+          </div>
+          <div class="panel vSide">
+            <h2>Inspect a comparison</h2>
+            <select id="vPair" aria-label="Reporting pair and basin"></select>
+            <div id="vOut" aria-live="polite"></div>
+            <a href="#atlas" id="vAtlas">View the pair on the atlas →</a>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2>Source check · Tokyo and Hong Kong</h2>
+            <button id="vFlagged">Exceptions · CSV ↓</button>
+          </div>
+          <p>
+            For the western North Pacific study, the Tokyo record was checked against the original Japan
+            Meteorological Agency file. Matching requires the same UTC, coordinates, grade, pressure and wind
+            code. See the <a href="#sources">two-source comparison</a> for the subsequent Hong Kong check.
+          </p>
+          <div id="vCounts"></div>
+          <div class="row">
+            <label
+              >Review storm
+              <select id="vStorm"></select></label
+            ><button id="vReview">Annual audit · CSV ↓</button>
+          </div>
+          <p id="vTrace"></p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Archived UTC</th>
+                  <th>Other JMA time</th>
+                  <th>Same in v04r00</th>
+                </tr>
+              </thead>
+              <tbody id="vRows"></tbody>
+            </table>
+          </div>
+          <p>
+            Other times are diagnostic only. Even among the 26,901 exact matches, 44 also have a single
+            alternative at ±6 hours. No record was shifted. Matching fields do not prove storm identity.
+            Created by StormLedger from NOAA NCEI IBTrACS and
+            <a href="https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/besttrack.html"
+              >Japan Meteorological Agency data</a
+            >. This analysis is independent of both agencies.
+          </p>
+        </div>
+        <div class="panel">
+          <div class="row">
+            <h2>What changes the conclusion?</h2>
+            <button id="vCases">Sensitivity · CSV ↓</button>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tokyo / HKO · km</th>
+                  <th>1980–1994</th>
+                  <th>1995–2009</th>
+                  <th>2010–2024</th>
+                  <th>Late − early</th>
+                </tr>
+              </thead>
+              <tbody id="vChecks"></tbody>
+            </table>
+          </div>
+          <p>
+            Removing unmatched times drops seven storms entirely. Removing those storms therefore produces the
+            same estimate. Capping each separation at 100 km reduces the influence of the longest distances.
+          </p>
+          <div id="vMix"></div>
+          <p>
+            The grade and latitude calculation holds the average of early and late shares fixed across
+            supported groups. Changes in storm mix, common observations and processing may still affect the
+            results. Agreement cannot establish forecast skill or position accuracy.
+          </p>
+          <a href="study.pdf">Read study design and limitations →</a>
+        </div>
+      </section>
+      <section id="methods" hidden>
+        <h1>Methods &amp; sources</h1>
+        <p><a href="#reliability">Study 12 · Historical data reliability →</a></p>
+        <p><a href="#breaks">Study 11 · Structural break observatory →</a></p>
+        <p><a href="#regimes">Study 10 · Historical measurement regime atlas →</a></p>
+        <p><a href="#reunion">Study 09 · La Réunion and historical wind conventions →</a></p>
+        <p><a href="#sources">Study 08 · Agency source comparison →</a></p>
+        <div class="panel">
+          <h2>Atlas protocol</h2>
+          <p>
+            The grid uses the combined IBTrACS location. Within each cell, average absolute differences across
+            eligible pairs at one storm time, then over times within a storm and finally over storms.
+            Pair-time means instead weight each individual comparison equally. SD describes the spread of
+            storm means.
+          </p>
+          <p>
+            The map requires at least five archive seasons and ten storms per estimate. A stricter filter can
+            be selected. Change requires this support in all three periods. It subtracts 1980–1994 from
+            2010–2024. No attempt is made to adjust for changes in instruments, agencies or storm composition.
+          </p>
+          <p>
+            NOAA NCEI IBTrACS v04r01, seasons 1980–2024. Land outlines adapted from
+            <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>, 1:110m, public
+            domain.
+          </p>
+          <a href="atlas.pdf">Read research note 06 · PDF →</a>
+        </div>
+        <div class="panel">
+          <h2>When three archives see the same cyclone</h2>
+          <p>
+            When Tokyo, CMA and HKO all reported at the same time, the storm-weighted absolute gap was 3.89
+            hPa for Tokyo and HKO and 3.60 hPa for Tokyo and CMA. This comparison covers 26,653 times across
+            1,134 western North Pacific storms. The sample differs from the two-source estimates on the
+            coverage page.
+          </p>
+          <a href="note.pdf">Read research note 01 · PDF →</a>
+        </div>
+        <div class="prose">
+          <h2>Storm identity protocol</h2>
+          <p>
+            We search all main tracks from the May 2024 and December 2026 editions at the same six-hour UTC
+            slots. The central rule requires at least four common positions, at least 60% coverage of the
+            shorter track, median separation at most 50 km and 90th percentile at most 125 km. Names and
+            intensities play no role in this search.
+          </p>
+          <p>
+            A shared ATCF code is supporting evidence within the archive. An inferred split or merge describes
+            the arrangement of records. It cannot establish a physical split or merger of cyclones. A missing
+            candidate can reflect incomplete coverage or the search rule.
+          </p>
+          <a href="identity.pdf">Read research note 05 · PDF →</a>
+          <h2>Archive revision protocol</h2>
+          <p>
+            For each metric we match main-track reports on storm identifier, season, basin, exact UTC and
+            reporting source. The more recent comparison uses the 28 May 2024 and 13 December 2026 ALL files.
+            Version-specific flags restrict comparisons to original intensity reports. The earlier comparison
+            uses source fields in the 2016 netCDF release and ends in 2015. Its different reporting rules and
+            precision call for separate interpretation.
+          </p>
+          <p>
+            Every difference subtracts the earlier edition from the later edition. One-sided values can
+            reflect identifiers, eligibility, source switches or coverage. They never enter the matched
+            denominator. Full extrema use every eligible report in each edition. Shared extrema restrict the
+            comparison to identical report times. Their difference measures the contribution of changing
+            support.
+          </p>
+          <a href="revisions.pdf">Read research note 04 · PDF →</a>
+          <h2>Trend protocol</h2>
+          <p>
+            Choose two archives or restrict the western North Pacific pairs to times shared by JTWC, Tokyo and
+            HKO. The two storm peaks may occur at different times. The chart uses seasonal means with at least
+            three storms. A fit requires at least 80% of the seasons and one usable season in each three-year
+            end block. Empty cells remain missing.
+          </p>
+          <p>
+            The signed gap subtracts the second archive from the first. Its slope and interval come from the
+            paired series. Theil–Sen uses the median of pairwise seasonal slopes. The exploratory bend is the
+            best continuous two-segment fit, with at least eight seasons on either side. Searching for a bend
+            can overfit noise. The intervals are pointwise and conditional on this reporting sample.
+          </p>
+          <a href="trend.pdf">Read research note 03 · PDF →</a>
+          <h2>Wind protocol</h2>
+          <p>
+            On each primary tropical track we pair original wind reports (O or V) at identical UTC times. Each
+            source contributes its highest wind across those matched times only. The two peaks may occur at
+            different times. We compare ranks within the same basin, pair and distance sample. These ranks do
+            not measure a storm’s lifetime maximum across all archives.
+          </p>
+          <p>
+            We retain the reported averaging periods. Ten-minute sources can be compared directly in knots.
+            For a one-minute source paired with a ten-minute source, the distance screens enable two
+            illustrative conversion factors. The sea factor 0.93 and the historical 0.88 multiply only the
+            one-minute estimate. Distance to land is an imperfect proxy for exposure. Two- and three-minute
+            combinations retain separate scales and use ranks only.
+          </p>
+          <p>
+            The rank correlations account for ties. At the top-ten boundary we divide the remaining places
+            equally among tied storms. Overlap is the sum of the smaller allocation for each storm divided by
+            ten. Intervals resample whole storms 999 times. Neither rank agreement nor small differences
+            establish accuracy.
+          </p>
+          <p>
+            <a href="wind.pdf">Research note 02</a> ·
+            <a
+              href="https://www.systemsengineeringaustralia.com.au/download/WMO_TC_Wind_Averaging_27_Aug_2010.pdf"
+              >Harper, Kepert &amp; Ginger (2010)</a
+            >
+            ·
+            <a
+              href="https://www.ncei.noaa.gov/sites/default/files/2025-09/IBTrACS_v04r01_column_documentation.pdf"
+              >NOAA field guide</a
+            >
+          </p>
+          <h2>Pressure protocol</h2>
+          <p>
+            StormLedger pairs retrospective estimates of a cyclone’s central pressure and position. Data come
+            from the same IBTrACS release. There is no independent ground truth in this comparison. A smaller
+            gap does not establish greater accuracy.
+          </p>
+          <h2>From 4,596 storms to 2,041 matches</h2>
+          <p>
+            We retain main tracks in seasons 1980–2024 at times classified as tropical (TS). We match storm ID
+            and UTC exactly, using archive flags O and V for original position and intensity. Reports missing
+            central pressure contribute no pair. The study omits interpolated intensities, provisional tracks
+            and legacy series. Storms with one source only are included in coverage.
+          </p>
+          <h2>Reading a comparison</h2>
+          <p>
+            The basin filter finds storms with at least one match in that basin. Each storm keeps its complete
+            comparison history across basin boundaries. The list ranks storms by their largest gap across all
+            pairs when you select Largest gap. The detail panel describes one selected pair. Storm CSV
+            includes every eligible pair for the storm.
+          </p>
+          <p>
+            Δp is the first pressure minus the second, in hPa. The centre separation uses great-circle
+            distance on a sphere of radius 6,371.0088 km. A split means only one estimate is at or below 950
+            hPa. This is a research threshold with no official warning status. The chart leaves gaps longer
+            than six hours unconnected. Use the slider or table to inspect exact matches.
+          </p>
+          <h2>Who supplied the estimates?</h2>
+          <p>
+            Tokyo (JMA), China (CMA), Hong Kong (HKO), Korea (KMA), New Delhi (IMD), La Réunion, Australia
+            (BoM), Nadi and Wellington retain their own channels. The USA field selects from multiple data
+            sources. We show its actual archive code, including basin-specific JTWC series. The WMO composite
+            is excluded. Agencies can share methods and data.
+          </p>
+          <h2>What changes the result?</h2>
+          <p>
+            Long records contribute more to a pooled mean. The storm-weighted estimate averages the
+            within-storm absolute gaps equally. For groups with at least 30 storms we resample storm means 999
+            times with replacement and show the 25th and 975th ordered estimates. The strict filter uses O/O
+            reports within 100 km. It changes the sample. Neither estimate adjusts for missing records, shared
+            inputs or changes in observing technology.
+          </p>
+          <h2>Three checks</h2>
+          <p>
+            At 18:00 UTC on 7 November 2013, Tokyo and HKO put Haiyan at the same coordinates but differed by
+            5 hPa. For Gay in 1992 one simultaneous gap reached 65 hPa. For Sperry in 1983 a centre separation
+            exceeded 775 km. These last two examples warrant source review before interpretation.
+          </p>
+          <h2>Source edition</h2>
+          <p>
+            Gahtan et al. (2024), <a href="https://doi.org/10.25921/82ty-9e16">IBTrACS v04r01</a>, NOAA NCEI,
+            since1980 CSV, retrieved 15 December 2026. See the
+            <a href="https://www.ncei.noaa.gov/products/international-best-track-archive">data portal</a>
+            and <a href="https://doi.org/10.1175/2009BAMS2755.1">Knapp et al. (2010)</a>. All data displayed
+            here are historical. No agency endorses this independent analysis. Unsuitable for operational
+            decisions.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="inner">
+        <span class="by">Built by <a href="https://korayoner.dev/">Koray Öner</a></span
+        ><span>StormLedger 0.12.1 · data edition 0.12.0</span
+        ><a href="#methods">Sources &amp; methods</a
+        ><a href="https://github.com/onerkoray/stormledger">Source code</a
+        ><a href="https://oss.korayoner.dev/">More projects</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+[package]
+name = "stormledger"
+version = "0.12.1"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+description = "Paired tropical cyclone wind, pressure and position comparisons across IBTrACS releases"
+publish = false
+
+[profile.release]
+lto = "thin"
+strip = true

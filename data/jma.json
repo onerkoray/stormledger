@@ -1,0 +1,15 @@
+{
+  "publisher": "Japan Meteorological Agency, RSMC Tokyo",
+  "title": "RSMC Best Track Data (Text)",
+  "accessed": "2026-12-16",
+  "url": "https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/Besttracks/bst_all.zip",
+  "landing": "https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/besttrack.html",
+  "format": "https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/Besttracks/e_format_bst.html",
+  "terms": "https://www.jma.go.jp/jma/en/copyright.html",
+  "sha256": "104b043ac9d5e09059c5684bdcb8954cbb3b8b8f25fcd65d4fffe58d89ba6334",
+  "canonical_sha256": "97afe99967e97f4403e74c99eca6df1c68613d2987fa3e2363fff9ce422e1b84",
+  "records": 42150,
+  "member": "bst_all.txt",
+  "period": "1980-2024 UTC",
+  "redistribute_source": false
+}

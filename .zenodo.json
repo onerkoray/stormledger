@@ -1,0 +1,36 @@
+{
+  "title": "StormLedger: matched tropical cyclone wind, pressure and centre comparisons across archive releases",
+  "upload_type": "software",
+  "description": "StormLedger pairs tropical cyclone reports published by different agencies for the same storm at the same UTC time, and measures differences in central pressure, wind and centre position across three NOAA NCEI IBTrACS releases and direct publications from JMA, the Hong Kong Observatory, Météo-France La Réunion and NOAA NHC. Twelve exploratory studies with research notes, protocols, derived tables, an offline explorer and reproduction scripts. No forecast, trend attribution or agency ranking is offered. Source data terms are recorded in docs/RIGHTS.md; the MIT license covers code only.",
+  "creators": [
+    {
+      "name": "Öner, Koray",
+      "affiliation": "Independent researcher",
+      "orcid": "0009-0005-8730-3577"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "tropical cyclones",
+    "IBTrACS",
+    "best track",
+    "central pressure",
+    "measurement disagreement",
+    "archive revisions",
+    "reproducible research"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.25921/82ty-9e16",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1175/2009BAMS2755.1",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "version": "0.12.1",
+  "publication_date": "2026-12-16"
+}

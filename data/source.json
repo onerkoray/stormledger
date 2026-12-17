@@ -1,0 +1,18 @@
+{
+  "archive": "IBTrACS v04r01",
+  "publisher": "NOAA NCEI",
+  "doi": "10.25921/82ty-9e16",
+  "subset": "since1980 CSV, main track, NATURE TS, seasons 1980–2024",
+  "accessed": "2026-12-15",
+  "last_modified_utc": "2026-12-13T15:05:11Z",
+  "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.since1980.list.v04r01.csv",
+  "sha256": "496aa7bd3a4ba2ac24457ec95640f8ade0bef9c1e7c367b3e83f4f50d52f2367",
+  "bytes": 145464407,
+  "archive_url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/archive/ibtracs_v04r01_csv_s18421025_e20261213_c20261213.tar.gz",
+  "archive_sha256": "19627fe322d78fa79861c7fee3acda65a5bbadf7d729fe83c3da12e415df1ce3",
+  "member": "ibtracs.since1980.list.v04r01.csv",
+  "column_dictionary": "https://www.ncei.noaa.gov/sites/default/files/2025-09/IBTrACS_v04r01_column_documentation.pdf",
+  "column_dictionary_sha256":"b78b8d0a712408766ec76991172dd73095cf60efcfa53c4dfc8196ad170c8d34",
+  "terms": "https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ncdc%3AC01552/html",
+  "redistribute_source": false
+}

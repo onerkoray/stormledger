@@ -1,0 +1,47 @@
+{
+  "v03r09": {
+    "archive_url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v03r09/archive/ibtracs_v03r09_dataset_184210_201512.tar.gz",
+    "archive_sha256": "e72dde41aa0c14338bbeebfbd829cb96fe829069b55c219df4fb79ec759539e0",
+    "date": "2016-09-30",
+    "date_kind": "release",
+    "normalization_end": 2015,
+    "accessed": "2026-12-15",
+    "publisher": "NOAA NCEI",
+    "redistribute_source": false,
+    "normalized_sha256": "3a94ad2dd507974351554f847e63a9796645a8fc9fbf3b9b2e1de080d7793b8c"
+  },
+  "v04r00": {
+    "archive_url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r00/archive/ibtracs_v04r00_csv_s18421025_e20240528_c20240528.tar.gz",
+    "archive_sha256": "817e0afbe699cb0be21b1cec3e69348d76c9459cbfd13c32b2a7c054e3a1297c",
+    "member": "ibtracs.ALL.list.v04r00.csv",
+    "bytes": 322721431,
+    "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r00/access/csv/ibtracs.ALL.list.v04r00.csv",
+    "sha256": "11054fc488a9c84555b03367a314b28de437be919e43c7b6eb6a097cd6cd254a",
+    "date": "2024-05-28",
+    "date_kind": "file_creation",
+    "normalization_end": 2023,
+    "column_dictionary": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r00/doc/IBTrACS_v04_column_documentation.pdf",
+    "column_dictionary_sha256": "f0e1f4b220a4136c1087676c0158a76d9335c867e8eb25020f6b795385925061",
+    "accessed": "2026-12-15",
+    "publisher": "NOAA NCEI",
+    "redistribute_source": false,
+    "normalized_sha256": "30a4e6803bbd2a7a543d80df8490de686e47634702ab0949c90c295c94c58310"
+  },
+  "v04r01": {
+    "archive_url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/archive/ibtracs_v04r01_csv_s18421025_e20261213_c20261213.tar.gz",
+    "archive_sha256": "19627fe322d78fa79861c7fee3acda65a5bbadf7d729fe83c3da12e415df1ce3",
+    "member": "ibtracs.ALL.list.v04r01.csv",
+    "bytes": 333364636,
+    "url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv",
+    "sha256": "5a72c359bb7d1231a82611839fbbfb9df2caa66d0176760053d19459031de3fb",
+    "date": "2026-12-13",
+    "date_kind": "file_creation",
+    "normalization_end": 2023,
+    "column_dictionary": "https://www.ncei.noaa.gov/sites/default/files/2025-09/IBTrACS_v04r01_column_documentation.pdf",
+    "column_dictionary_sha256": "b78b8d0a712408766ec76991172dd73095cf60efcfa53c4dfc8196ad170c8d34",
+    "accessed": "2026-12-15",
+    "publisher": "NOAA NCEI",
+    "redistribute_source": false,
+    "normalized_sha256": "b4f876c7b3aae54d20d0bad44cc00450671db9d8eb9714bd3a9530596cc8d1d6"
+  }
+}
