@@ -75,6 +75,8 @@ Version 0.12.1, data edition 0.12.0. The research notes are exploratory, AI-assi
 
 [Download the archived ZIP](https://zenodo.org/records/25315259/files/StormLedger-0.12.1.zip?download=1) · Software 0.12.1 · Data edition 0.12.0
 
+Source code · Software Heritage [`swh:1:rev:526968d70d95bc6316ec8b49841e7baae05fce1e`](https://archive.softwareheritage.org/swh:1:rev:526968d70d95bc6316ec8b49841e7baae05fce1e/)
+
 Cite the software with [CITATION.cff](CITATION.cff), together with the NOAA datasets and archive paper named in [docs/RIGHTS.md](docs/RIGHTS.md).
 
 Built by [Koray Öner](https://korayoner.dev/).
