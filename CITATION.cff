@@ -9,6 +9,7 @@ authors:
     given-names: "Koray"
     orcid: "https://orcid.org/0009-0005-8730-3577"
 version: "0.12.1"
+doi: "10.5281/zenodo.25315259"
 date-released: "2026-12-16"
 license: MIT
 keywords:
